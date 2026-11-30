@@ -153,13 +153,13 @@ export default function Visibility() {
             </div>
           </div>
 
-          <ul className="relative mx-auto mt-8 grid max-w-[980px] gap-x-6 gap-y-5 sm:grid-cols-3 lg:mt-5 lg:max-w-[800px]">
+          <ul className="relative mx-auto mt-8 grid max-w-[980px] gap-x-6 gap-y-5 sm:grid-cols-3 lg:mt-5 lg:max-w-none lg:grid-cols-3 lg:gap-x-10">
             {[
               { icon: Activity, t: 'Every Test, Live', d: 'Assessments, Outcomes and Reports as they happen.' },
               { icon: Users, t: 'Every Doctor', d: 'Consent sent, approved and pending, doctor by doctor.' },
               { icon: Map, t: 'Every MR and Territory', d: 'Field-force activity by MR, HQ and region.' },
             ].map(({ icon: Icon, t, d }) => (
-              <li key={t} className="flex items-center gap-3 border-t border-white/15 pt-3 sm:block sm:pt-5">
+              <li key={t} className="flex items-center gap-3 border-t border-white/15 pt-3 sm:block sm:pt-5 lg:flex lg:items-center lg:gap-4 lg:pt-5">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/[0.07] ring-1 ring-inset ring-white/15 sm:h-10 sm:w-10">
                   <Icon className="h-[1.1rem] w-[1.1rem] text-[#7beac3] sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden />
                 </span>
