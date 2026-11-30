@@ -3,6 +3,7 @@ const DASHBOARD_IMAGES = {
   consent: '/Wazzup_PAP_Dashboard_Laptop_2.png',
   assessments: '/Wazzup_PAP_Dashboard_Laptop_3.png',
   reports: '/Wazzup_PAP_Dashboard_Laptop_4.png',
+  reports: '/Wazzup_PAP_Dashboard_Laptop_4.png',
   1: '/Wazzup_PAP_Dashboard_Laptop_1.png',
   2: '/Wazzup_PAP_Dashboard_Laptop_2.png',
   3: '/Wazzup_PAP_Dashboard_Laptop_3.png',
