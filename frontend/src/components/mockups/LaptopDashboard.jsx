@@ -14,11 +14,11 @@ export default function LaptopDashboard({ className = '', view = 'overview' }) {
   const image = DASHBOARD_IMAGES[view] || DASHBOARD_IMAGES.overview;
 
   return (
-    <div className={className}>
+    <div className={`${className} lg:h-full lg:w-full`}>
       <img
         src={image}
         alt="Wazzup PAP dashboard shown on a laptop"
-        className="block h-auto w-full"
+        className="block h-auto w-full lg:h-full lg:object-contain"
         loading="lazy"
         decoding="async"
       />
