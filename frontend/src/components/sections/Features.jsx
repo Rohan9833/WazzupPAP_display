@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 const FEATURES = [
-  { icon: MessageCircle, t: '100% WhatsApp-based', d: 'No separate app, printer or hardware. Instantly accessible to every MR and doctor.' },
+  { icon: MessageCircle, t: 'Official WhatsApp Business API', d: 'No separate app or printer. Instantly accessible to every MR and doctor.' },
   // { icon: BadgeCheck, t: 'Official WhatsApp Business API', d: 'Reliable message delivery, analytics and enterprise-level security on a trusted, compliant platform.' },
   { icon: ShieldCheck, t: 'Doctor consent, built in', d: 'Captured digitally inside WhatsApp, with one tap, before any assessment begins.' },
   { icon: FileText, t: 'Instant branded reports', d: 'Auto-generated PDFs with your brand name and logo in colour, shared instantly with the doctor and accessible to patients by QR code or link.' },

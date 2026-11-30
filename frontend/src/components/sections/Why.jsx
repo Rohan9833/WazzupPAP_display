@@ -2,7 +2,7 @@ import { Sparkles, Smartphone, BarChart3 } from 'lucide-react';
 
 const pillars = [
   { word: 'New', icon: Sparkles, line: 'Patient assessment programs, initiated to completed on WhatsApp.' },
-  { word: 'Convenient', icon: Smartphone, line: 'All on WhatsApp. No app, printer or hardware to roll out.' },
+  { word: 'Convenient', icon: Smartphone, line: 'No app, printer or hardware to roll out.' },
   { word: 'Useful', icon: BarChart3, line: 'Doctor consent, colour-branded reports and a real-time dashboard.' },
 ];
 
