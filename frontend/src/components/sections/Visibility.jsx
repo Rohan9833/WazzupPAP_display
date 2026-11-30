@@ -83,7 +83,7 @@ export default function Visibility() {
             {/* Right column: dashboard and slide indicators grouped together */}
             <div className="relative lg:col-start-2 lg:row-start-1">
               <div
-                className="relative mt-4 touch-pan-y sm:mt-6 lg:mt-0 lg:aspect-[16/10] lg:w-full"
+                className="relative mt-4 aspect-[16/10] w-full touch-pan-y sm:mt-6 lg:mt-0"
                 onTouchStart={(event) => {
                   touchStartX.current = event.changedTouches[0]?.clientX ?? null;
                 }}
@@ -103,13 +103,13 @@ export default function Visibility() {
                 <AnimatePresence initial={false} mode="sync">
                   <motion.div
                     key={view}
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -18 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="lg:absolute lg:inset-0 lg:h-full lg:w-full"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18, ease: "easeOut" }}
+                    className="absolute inset-0 h-full w-full"
                   >
-                    <LaptopDashboard className="relative mx-auto max-w-[980px] lg:max-w-none lg:h-full lg:w-full desktop-dashboard-compact" view={view} />
+                    <LaptopDashboard className="relative mx-auto h-full w-full max-w-[980px] desktop-dashboard-compact" view={view} />
                   </motion.div>
                 </AnimatePresence>
               </div>
