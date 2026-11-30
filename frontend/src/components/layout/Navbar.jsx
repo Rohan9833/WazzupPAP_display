@@ -99,7 +99,7 @@ export default function Navbar() {
           <img
             src="/Productbydigilateral.png"
             alt="Product by digiLATERAL"
-            className="mr-1 h-9 w-auto shrink-0 object-contain sm:h-7 lg:order-1"
+            className="mr-1 h-9 w-auto shrink-0 object-contain sm:h-7 lg:order-1 lg:h-11"
           />
           <button
             ref={toggleRef}
