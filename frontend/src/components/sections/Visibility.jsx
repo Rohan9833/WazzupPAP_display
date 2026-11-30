@@ -99,7 +99,7 @@ export default function Visibility() {
             {/* Right column: dashboard and slide indicators grouped together */}
             <div className="relative lg:col-start-2 lg:row-start-1">
               <div
-                className="relative mt-4 aspect-[16/10] w-full touch-pan-y sm:mt-6 lg:mt-0"
+                className="relative mt-4 aspect-[16/10] w-full touch-pan-y sm:mt-6 lg:mt-0 lg:isolate lg:overflow-hidden"
                 onTouchStart={(event) => {
                   touchStartX.current = event.changedTouches[0]?.clientX ?? null;
                 }}
