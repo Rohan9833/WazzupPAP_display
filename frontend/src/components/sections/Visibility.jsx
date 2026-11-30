@@ -8,11 +8,18 @@ const DASH_VIEWS = ['overview', 'consent', 'assessments', 'reports'];
 
 export default function Visibility() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
   const touchStartX = useRef(null);
+
+  const changeSlide = (nextIndex, direction) => {
+    setSlideDirection(direction);
+    setActiveSlide(nextIndex);
+  };
   const view = DASH_VIEWS[activeSlide];
 
   useEffect(() => {
     const interval = window.setInterval(() => {
+      setSlideDirection(1);
       setActiveSlide((current) => (current + 1) % DASH_VIEWS.length);
     }, 4500);
     return () => window.clearInterval(interval);
@@ -92,21 +99,29 @@ export default function Visibility() {
                   const deltaX = event.changedTouches[0]?.clientX - touchStartX.current;
                   touchStartX.current = null;
                   if (Math.abs(deltaX) < 45) return;
+                  const direction = deltaX < 0 ? 1 : -1;
+                  setSlideDirection(direction);
                   setActiveSlide((current) =>
-                    deltaX < 0
+                    direction > 0
                       ? (current + 1) % DASH_VIEWS.length
                       : (current - 1 + DASH_VIEWS.length) % DASH_VIEWS.length
                   );
                 }}
               >
                 <div aria-hidden className="absolute inset-x-[10%] bottom-[5%] top-[10%] rounded-full bg-[radial-gradient(ellipse_at_center,rgb(0_156_109/0.35),transparent_65%)] blur-2xl" />
-                <AnimatePresence initial={false} mode="sync">
+                <AnimatePresence initial={false} custom={slideDirection} mode="sync">
                   <motion.div
                     key={view}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
+                    custom={slideDirection}
+                    variants={{
+                      enter: (direction) => ({ x: direction > 0 ? "100%" : "-100%", opacity: 1 }),
+                      center: { x: "0%", opacity: 1 },
+                      exit: (direction) => ({ x: direction > 0 ? "-100%" : "100%", opacity: 1 }),
+                    }}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ x: { duration: 0.32, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.12 } }}
                     className="absolute inset-0 h-full w-full"
                   >
                     <LaptopDashboard className="relative mx-auto h-full w-full max-w-[980px] desktop-dashboard-compact" view={view} />
@@ -121,7 +136,7 @@ export default function Visibility() {
                     type="button"
                     aria-label={`Show dashboard slide ${index + 1}`}
                     aria-pressed={activeSlide === index}
-                    onClick={() => setActiveSlide(index)}
+                    onClick={() => changeSlide(index, index > activeSlide ? 1 : -1)}
                     className={`h-2 rounded-full transition-all duration-300 ${activeSlide === index ? 'w-7 bg-[#5fe0b4]' : 'w-2 bg-white/35 hover:bg-white/60'}`}
                   />
                 ))}
