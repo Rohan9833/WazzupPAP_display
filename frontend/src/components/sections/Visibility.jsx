@@ -4,7 +4,7 @@ import { QrCode, Send, Palette, Megaphone, Map, Users, Activity } from 'lucide-r
 import ReportDocument from '../mockups/ReportDocument.jsx';
 import LaptopDashboard from '../mockups/LaptopDashboard.jsx';
 
-const DASH_VIEWS = ['overview', 'consent', 'assessments'];
+const DASH_VIEWS = ['overview', 'consent', 'assessments', 'reports'];
 
 export default function Visibility() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -100,13 +100,13 @@ export default function Visibility() {
                 }}
               >
                 <div aria-hidden className="absolute inset-x-[10%] bottom-[5%] top-[10%] rounded-full bg-[radial-gradient(ellipse_at_center,rgb(0_156_109/0.35),transparent_65%)] blur-2xl" />
-                <AnimatePresence mode="wait">
+                <AnimatePresence initial={false} mode="sync">
                   <motion.div
                     key={view}
-                    initial={{ opacity: 0, x: 36 }}
+                    initial={{ opacity: 0, x: 18 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -36 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, x: -18 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
                   >
                     <LaptopDashboard className="relative mx-auto max-w-[980px] lg:max-w-[800px] desktop-dashboard-compact" view={view} />
                   </motion.div>
