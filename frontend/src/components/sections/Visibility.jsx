@@ -9,6 +9,7 @@ const DASH_VIEWS = ['overview', 'consent', 'assessments', 'reports'];
 export default function Visibility() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [slideDirection, setSlideDirection] = useState(1);
+  const [isDesktop, setIsDesktop] = useState(false);
   const touchStartX = useRef(null);
 
   const changeSlide = (nextIndex, direction) => {
@@ -16,6 +17,14 @@ export default function Visibility() {
     setActiveSlide(nextIndex);
   };
   const view = DASH_VIEWS[activeSlide];
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)');
+    const updateDesktop = () => setIsDesktop(media.matches);
+    updateDesktop();
+    media.addEventListener('change', updateDesktop);
+    return () => media.removeEventListener('change', updateDesktop);
+  }, []);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -121,7 +130,7 @@ export default function Visibility() {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    transition={{ x: { duration: 0.32, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.12 } }}
+                    transition={{ x: { duration: isDesktop ? 0.55 : 0.32, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.12 } }}
                     className="absolute inset-0 h-full w-full"
                   >
                     <LaptopDashboard className="relative mx-auto h-full w-full max-w-[980px] desktop-dashboard-compact" view={view} />
